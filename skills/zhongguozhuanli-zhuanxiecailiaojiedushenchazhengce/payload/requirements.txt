@@ -1,0 +1,40 @@
+# ===== 主依赖（撰写 + 解读 + 审查共用）=====
+# 审查模式 D
+defusedxml>=0.7.1          # XML安全解析
+lxml>=5.0.0                # OOXML操作
+Pillow>=10.0.0             # 图片质量分析（审查图片子Agent）
+numpy>=1.24.0              # 图片清晰度/对比度计算
+pywin32>=306; sys_platform == "win32"   # .doc转.docx（仅Windows+Word）
+
+# 撰写模式 A + 解读模式 C
+python-docx>=1.1.0         # docx读写
+latex2mathml>=3.77.0       # Word可编辑数学（LaTeX->MathML->OMML）
+PyYAML>=6.0                # schema/figure_plan/formula_plan
+playwright>=1.40.0         # mermaid出图 + 国知局查新（共用浏览器）
+mammoth>=1.6.0             # docx->md（项目扫描）
+python-pptx>=0.6.21        # pptx->md（项目扫描）
+
+# ===== 可选依赖（按需，默认关）=====
+# 国知局公布公告站查新（模式A Step5优先路径）
+#   pip install -r tools/crawl/requirements-cnipa.txt
+#   python tools/shared/browser.py --probe
+#   仅当无系统Chrome/Edge：python -m playwright install chromium
+
+# 发明公式PNG（OMML失败且用户回「是」才装，~100MB含numpy）
+#   pip install matplotlib
+#   python tools/shared/md_to_docx.py -i 定稿.md -o 定稿.docx --math-render
+
+# STEP多视角解析（默认关，CadQuery进隔离venv，Python3.10-3.12）
+#   python tools/shared/cad_venv.py
+#   python tools/shared/run_step_to_views.py --enable-step-parse -i model.step -o outputs/case/cad_views
+
+# 审查答复向量库（模式E，默认关，须显式触发）
+#   pip install -r tools/oa/requirements-oa.txt   # sqlite-vec等
+#   推荐：智谱 embedding-3（环境变量 ZHIPUAI_API_KEY=…）
+
+# 通俗解读取PDF（模式C）
+#   pip install -r tools/patent_reader/requirements.txt   # pymupdf
+
+# ===== 软著模式 B =====
+# 文档鉴别材料生成依赖 python-docx（已在主依赖）；如需用 docx-js(Node)风格，
+# 由宿主环境提供，本技能主路径用 python-docx 生成 .docx。
